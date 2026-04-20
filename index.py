@@ -76,8 +76,8 @@ def chat_endpoint():
     try:
         response_text = get_chat_response(prompt)
         return json_response({"success": True, "response": response_text})
-    except Exception:
-        return json_response({"success": False, "message": "Error processing request"}, 400)
+    except Exception as e:
+        return json_response({"success": False, "message": str(e)}, 400)
 
 @app.route("/", methods=["GET"])
 def index():
